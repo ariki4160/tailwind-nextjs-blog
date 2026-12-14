@@ -4,7 +4,7 @@ date: '2016-06-03T22:12:57+09:00'
 summary: 'さくらインターネットの「Docker」を利用したホスティングサービスArukasでWordPressの環境を5分で構築'
 draft: false
 slug: 'arukas-docker-wordpress'
-tags: ['Docker', 'WordPress']
+tags: ['docker', 'wordpress']
 title: 'ArukasでDockerを使ってWordPressの環境を5分で構築'
 ---
 

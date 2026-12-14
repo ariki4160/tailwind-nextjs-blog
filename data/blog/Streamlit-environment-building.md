@@ -6,9 +6,9 @@ draft: false
 slug: 'Streamlit-environment-building'
 category: 'Web Development'
 tags:
-  - 'Python'
-  - 'WSL2'
-  - 'Ubuntu'
+  - 'python'
+  - 'wsl2'
+  - 'ubuntu'
 summary: 'StreamlitをUbuntu 22.04.1 LTSの環境で構築した記録です。python3.10-venvのインストールには、Universeのリポジトリ　Universeを使えるように設定する必要があります。'
 ---
 

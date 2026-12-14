@@ -2,7 +2,7 @@
 title: FileMaker Serverをコマンドで制御する方法
 date: '2018-11-19T17:24:38+09:00'
 draft: false
-tags: ['FileMaker']
+tags: ['filemaker']
 summary: 'FileMaker Serverをコマンドで起動、停止、コマンドラインインターフェース (CLI) の使用'
 slug: 'FileMaker-Server-CLI'
 comments: true

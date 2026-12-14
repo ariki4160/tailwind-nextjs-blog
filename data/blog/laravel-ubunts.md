@@ -2,7 +2,7 @@
 title: Laravel 5.7をUbuntu 18にインストールする
 date: '2018-11-24T03:46:41+09:00'
 draft: false
-tags: ['Laravel', 'PHP7']
+tags: ['laravel', 'php7']
 summary: 'Laravel Framework 5.7.14をUbuntu 18.04.1にインストールして起動するまでの備忘録'
 slug: 'laravel-ubunts'
 comments: true

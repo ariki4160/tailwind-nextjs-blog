@@ -6,9 +6,9 @@ draft: false
 slug: 'zoom-avatar'
 category: 'Net Meeting'
 tags:
-  - 'Zoom'
-  - 'FaceRig'
-  - 'YouTube'
+  - 'zoom'
+  - 'facerig'
+  - 'youtube'
 summary: 'Zoomのミーティングに参加する際、FaceRigというソフトを使うと、ウェブカメラで自分の姿を表示することなく、代わりのアバターの姿で参加することができます。FaceRigに用意されている全キャラクターの動画です。'
 socialImage: '/media/facerig_avatar.jpg'
 ---

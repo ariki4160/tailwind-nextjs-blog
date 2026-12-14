@@ -4,7 +4,7 @@ date: '2016-06-01T22:02:50+09:00'
 summary: '早稲田大学で開発、公開されたディープラーニングで白黒写真をカラーにするプログラムを試してみました。'
 draft: false
 slug: 'deep-learning-monochrome-color'
-tags: ['deep learning']
+tags: ['deep-learning']
 title: 人工知能で白黒写真をカラーにするプログラムを試してみました
 ---
 

@@ -6,9 +6,9 @@ draft: false
 slug: 'blog-restart-from-hugo-to-gatsbyjs'
 category: 'Web Development'
 tags:
-  - 'Gatsby.js'
-  - 'Hugo'
-  - 'Web Development'
+  - 'gatsby.js'
+  - 'hugo'
+  - 'web-development'
 summary: 'しばらく更新していなかったブログを再開します。以前は、Hugoを使って運用していましたが、Gatsby.jsとGitHub Pagesの構成での運用に変更しました。これまでのブログの運営方法の中で、冗長と思われるフローを改善して、記事作成に注力できる環境を構築しました。'
 socialImage: '/media/blog-restart-from-hugo-to-gatsby.jpg'
 ---

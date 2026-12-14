@@ -6,9 +6,9 @@ draft: false
 slug: 'node-development-ubuntu-volta'
 category: 'Web Development'
 tags:
-  - 'Node.js'
-  - 'WSL2'
-  - 'Ubuntu'
+  - 'node.js'
+  - 'wsl2'
+  - 'ubuntu'
   - 'volta'
 summary: 'Windows11のWSL2、Ubuntu 22.04.1 LTSでのNodeの環境構築。JavaScript ツール マネージャには、Voltaを利用をして、Next.jsのImage Gallery Starterをセットアップする前までの記録'
 socialImage: '/media/node-development-ubuntu-volta_01.png'

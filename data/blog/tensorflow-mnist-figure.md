@@ -4,7 +4,7 @@ date: '2016-05-15T18:03:25+09:00'
 summary: 'TensorFlowでのMNISTの学習結果を動作確認できるプログラムを検証'
 draft: false
 slug: 'tensorflow-mnist-figure'
-tags: ['tensorflow', 'mnist', 'deep learning']
+tags: ['tensorflow', 'mnist', 'deep-learning']
 title: '手書きの数字を判断するプログラム'
 ---
 

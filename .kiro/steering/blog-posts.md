@@ -1,0 +1,25 @@
+---
+inclusion: fileMatch
+fileMatchPattern: 'data/blog/**/*.{md,mdx}'
+---
+
+# 記事の執筆ルール
+
+## Front matter
+
+- 必須: `title` `date` `tags` `summary` `draft`。
+- `date` は `'YYYY-MM-DDTHH:MM:SS+09:00'` 形式の引用符つき文字列 (JST)。
+- 新規記事は `draft: true` で作り、公開時に `draft: false` と `date` を更新する。
+- `tags` は小文字・ハイフン区切り (`next-js`、`deep-learning`)。既存タグを優先して再利用し、表記ゆれを作らない。
+- `summary` は一覧と OGP に出る 1〜2 文の要約。
+
+## 本文
+
+- 日本語で書く。コードブロックには言語名を付ける。
+- 画像は `public/static/images/` に置いて `/static/images/...` で参照する。alt テキストを付ける。
+- 認証情報、トークン、内部 URL をコードブロックに含めない。
+- 子供・第三者の顔写真や実名は原則載せない。載せる場合は本人または保護者の了解を前提とし、了解の有無が不明なら書き手に確認する。
+
+## 公開前
+
+- `npm run build` が通ることを確認する。

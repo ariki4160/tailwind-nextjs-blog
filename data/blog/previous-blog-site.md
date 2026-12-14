@@ -6,7 +6,7 @@ draft: false
 slug: 'previous-blog-site'
 category: 'archive'
 tags:
-  - 'Blog'
+  - 'blog'
 summary: 'これまで作成してきたブログ、サイトをまとめます。'
 socialImage: '/static/images/previous-blog-site.png'
 ---

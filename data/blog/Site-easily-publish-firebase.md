@@ -2,7 +2,7 @@
 title: Firebaseで簡単に無料でサイトを公開する
 date: '2018-11-24T09:08:27+09:00'
 draft: false
-tags: ['Google', 'Firebase']
+tags: ['google', 'firebase']
 summary: 'Firebase CLIで簡単に無料でサイトを公開する'
 slug: 'firebase-site-publish'
 comments: true

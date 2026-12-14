@@ -6,8 +6,8 @@ draft: false
 slug: 'bra-'
 category: 'Web Development'
 tags:
-  - 'Ai-Image-Generator'
-  - 'Stable Diffusion'
+  - 'ai-image-generator'
+  - 'stable-diffusion'
 summary: 'BRA (Beautiful Realistic Asians) Stable Diffusionを使って、女子学生モデル画像のプロンプトの検証をしました。'
 ---
 
