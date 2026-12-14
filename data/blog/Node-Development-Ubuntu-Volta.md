@@ -1,6 +1,6 @@
 ---
 title: Nodeの環境構築、Windows11のWSL2、Ubuntu 22.04.1 LTS、Voltaの場合
-date: '2023-02-26T18:05:19.18'
+date: '2023-02-26T18:05:19+09:00'
 template: 'post'
 draft: false
 slug: 'node-development-ubuntu-volta'

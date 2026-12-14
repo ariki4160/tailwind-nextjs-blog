@@ -1,6 +1,6 @@
 ---
 title: DjangoベースのCMS「Mzzanine」のインストールと検証
-date: 2018-11-21T17:33:47+09:00
+date: '2018-11-21T17:33:47+09:00'
 draft: false
 tags: ['python', 'django', 'mezzanine']
 summary: 'DjangoベースのCMS「Mzzanine」をWindows10のconda環境にインストールと検証をする'

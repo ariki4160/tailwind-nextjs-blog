@@ -14,7 +14,7 @@ const siteMetadata = {
   email: 'ariki1068@gmail.com',
   github: 'https://github.com/ariki4160',
   twitter: 'https://twitter.com/ariki4160',
-  facebook: 'hhttps://www.facebook.com/masayuki.ariki',
+  facebook: 'https://www.facebook.com/masayuki.ariki',
   youtube: 'https://www.youtube.com/@ariki1068',
   linkedin: 'https://www.linkedin.com/in/ariki-masayuki-673842118/',
   locale: 'ja-JP',

@@ -21,12 +21,15 @@ const getLayouts = () => {
 }
 
 const genFrontMatter = (answers) => {
-  let d = new Date()
-  const date = [
-    d.getFullYear(),
-    ('0' + (d.getMonth() + 1)).slice(-2),
-    ('0' + d.getDate()).slice(-2),
-  ].join('-')
+  const d = new Date()
+  const pad = (n) => ('0' + n).slice(-2)
+  // 'YYYY-MM-DDTHH:MM:SS+09:00' (JST 固定)
+  const jst = new Date(d.getTime() + 9 * 60 * 60 * 1000)
+  const date =
+    [jst.getUTCFullYear(), pad(jst.getUTCMonth() + 1), pad(jst.getUTCDate())].join('-') +
+    'T' +
+    [pad(jst.getUTCHours()), pad(jst.getUTCMinutes()), pad(jst.getUTCSeconds())].join(':') +
+    '+09:00'
   const tagArray = answers.tags.split(',')
   tagArray.forEach((tag, index) => (tagArray[index] = tag.trim()))
   const tags = "'" + tagArray.join("','") + "'"

@@ -1,6 +1,6 @@
 ---
 title: GatsbyJSのサイトをsurge.shで公開する
-date: 2018-11-25T16:36:16+09:00
+date: '2018-11-25T16:36:16+09:00'
 draft: false
 tags: ['node.js', 'gatsby', 'surge.sh']
 summary: 'GatsbyJSのgatsby-starter-hero-blogをsurge.shで公開する'

@@ -1,6 +1,6 @@
 ---
 title: node.jsのバージョン切り替えツール Windows,Mac,Ubuntuの場合
-date: 2018-11-29T08:08:31+09:00
+date: '2018-11-29T08:08:31+09:00'
 draft: false
 tags: ['node.js']
 summary: 'Windows,Mac,Ubuntuでのnode.jsのバージョン切り替えツールの使い方'

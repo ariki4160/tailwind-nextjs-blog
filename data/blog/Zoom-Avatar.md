@@ -1,6 +1,6 @@
 ---
 title: Zoomにアバターで参加出来るFaceRigの全キャラクターの動画
-date: '2020-08-16T15:05:19.18'
+date: '2020-08-16T15:05:19+09:00'
 template: 'post'
 draft: false
 slug: 'zoom-avatar'

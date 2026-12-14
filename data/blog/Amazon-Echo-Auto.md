@@ -1,6 +1,6 @@
 ---
 title: Amazon Echo Auto を購入しました。車内でAlexaが使えるようになりました。
-date: '2020-10-20T18:05:19.18'
+date: '2020-10-20T18:05:19+09:00'
 template: 'post'
 draft: false
 slug: 'amazon-echo-auto'

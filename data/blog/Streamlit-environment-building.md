@@ -1,6 +1,6 @@
 ---
 title: StreamlitをUbuntu 22.04.1 LTSの環境で構築
-date: '2023-04-09T18:05:19.18'
+date: '2023-04-09T18:05:19+09:00'
 template: 'post'
 draft: false
 slug: 'Streamlit-environment-building'

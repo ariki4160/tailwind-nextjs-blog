@@ -1,6 +1,6 @@
 ---
 title: ブログを再開します。ツールをHugoからGatsby.jsに変更しました。
-date: '2020-08-15T15:05:19.18'
+date: '2020-08-15T15:05:19+09:00'
 template: 'post'
 draft: false
 slug: 'blog-restart-from-hugo-to-gatsbyjs'

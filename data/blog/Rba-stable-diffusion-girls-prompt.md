@@ -1,6 +1,6 @@
 ---
 title: BRA (Beautiful Realistic Asians) での学生モデルのプロンプト検証
-date: '2023-04-24T02:05:19.18'
+date: '2023-04-24T02:05:19+09:00'
 template: 'post'
 draft: false
 slug: 'bra-'

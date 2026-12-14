@@ -1,6 +1,6 @@
 ---
 title: Cristian MihaiさんのNext.jsのポートフォリオサイトの構築の模写　その1
-date: '2024-07-27T18:34:36'
+date: '2024-07-27T18:34:36+09:00'
 template: 'post'
 draft: false
 slug: 'cristian-mihai-nextjs-tracing-01'

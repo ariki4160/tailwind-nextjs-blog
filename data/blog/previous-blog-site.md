@@ -1,6 +1,6 @@
 ---
 title: 過去ブログ、過去サイトのまとめ
-date: '2023-03-21T18:05:19.18'
+date: '2023-03-21T18:05:19+09:00'
 template: 'post'
 draft: false
 slug: 'previous-blog-site'
