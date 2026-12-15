@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "記事の front matter 検査",
+      "trigger": "PostToolUse",
+      "timeout": 30,
+      "description": "ファイル編集後に data/blog の記事の date 形式・タグ表記・必須項目を検査し、問題があればエージェントに伝える",
+      "matcher": "fs_write|str_replace",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node scripts/check-posts.js"
+      }
+    }
+  ]
+}

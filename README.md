@@ -5,6 +5,7 @@ https://www.vivo-blog.site のソースリポジトリです。
 
 - 運営・著者: Masayuki Ariki
 - 技術構成: Next.js 12 / React 17 / Tailwind CSS 3 / mdx-bundler
+- ホスティング: Vercel (公開サイトの応答ヘッダー `server: Vercel` で確認済み。本番ブランチは `master`)
 - 外部サービス: GitHub、Google Analytics、giscus (コメント)、Mailchimp (ニュースレター)
 - 記事の置き場所: `data/blog/*.md` (`.mdx` も可)
 - 著者情報: `data/authors/default.md`
@@ -23,6 +24,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # 本番ビルド確認 (sitemap も生成)
 npm run lint
+npm run check:posts   # 記事の front matter 検査 (date 形式・タグ・必須項目)
 ```
 
 コメント機能 (giscus) の環境変数は `.env.local` に置きます (Git に含めません)。
@@ -35,7 +37,7 @@ npm run lint
 2. `npm run compose` で雛形を作ります。`draft` は `yes` を選びます。
 3. 本文を書き、`npm run dev` で確認します。
 4. 公開前チェック (下記) を確認し、`draft: false` と `date` を更新します。
-5. PR を作り、Vercel のプレビュー URL で確認してから main にマージします (ホスティングが Vercel の場合)。
+5. PR を作り、Vercel のプレビュー URL で確認してから master にマージします。`master` へのマージで本番に反映されます。
 
 ### Front matter
 
@@ -62,13 +64,15 @@ authors: ['default']
 - [ ] `draft: false` になっている
 - [ ] 子供・第三者の顔写真や実名を載せる場合は、本人または保護者の了解を得ている (原則、顔と実名は載せない)
 - [ ] 認証情報やトークンがコードブロックに含まれていない
-- [ ] `npm run build` が通る
+- [ ] `npm run check:posts` と `npm run build` が通る
 
 ## 定期メンテナンス (四半期に 1 回)
 
-- 依存パッケージを更新し、`npm run build` で確認します。
-- Google Analytics で閲覧数の多い記事を確認し、次の題材を決めます。
-- 古い技術記事に、最終確認日や現在の状況を追記します。
+手順の詳細は `.kiro/steering/maintenance.md` (Kiro のチャットで `#maintenance` として呼び出せます) にあります。
+
+1. 依存関係: `npm outdated` と `npm audit --omit=dev` を確認します。範囲内の更新 (`npm update`) だけを行い、`npm run build` で確認します。メジャー更新 (Next 13 以降など) は別タスクにします。
+2. アクセス解析: Google Analytics (G-K78H0W3P60) で、直近 3 か月の閲覧数上位の記事と流入元を確認し、次の題材を決めます。
+3. 古い技術記事: 閲覧数の多い技術記事から、最終確認日と現在の状況を追記します。
 
 ## Git
 
