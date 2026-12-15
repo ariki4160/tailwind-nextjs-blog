@@ -5,6 +5,7 @@ https://www.vivo-blog.site のソースリポジトリです。
 
 - 運営・著者: Masayuki Ariki
 - 技術構成: Next.js 12 / React 17 / Tailwind CSS 3 / mdx-bundler
+- Node.js: 22.x (`package.json` の `engines` で指定。Vercel の Node.js 設定より優先されます。Vercel が対応するバージョンは 22.x / 24.x / 26.x)
 - ホスティング: Vercel (公開サイトの応答ヘッダー `server: Vercel` で確認済み。本番ブランチは `master`)
 - 外部サービス: GitHub、Google Analytics、giscus (コメント)、Mailchimp (ニュースレター)
 - 記事の置き場所: `data/blog/*.md` (`.mdx` も可)
