@@ -6,6 +6,8 @@ const siteMetadata = {
   description:
     'Next.js、Python、ディープラーニングなどの技術メモを、のんびり書き留めています。ときどき、岡山での野球や旅の記録も。',
   language: 'ja-JP',
+  // 日付の表示に使うタイムゾーン (サーバーとブラウザで表示を一致させるため固定する)
+  timeZone: 'Asia/Tokyo',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.vivo-blog.site',
   siteRepo: 'https://github.com/ariki4160/tailwind-nextjs-blog',
