@@ -15,7 +15,7 @@ export default function Projects() {
           </h1>
           <PageSubtitle>プロジェクト</PageSubtitle>
           <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
-            Here is a systematic summary of my concerns.
+            過去のブログや、動作検証用に作ったサイトなどをまとめています。
           </p>
         </div>
         <div className="container py-12">
