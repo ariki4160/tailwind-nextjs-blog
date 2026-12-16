@@ -1,6 +1,6 @@
 # 引き継ぎメモ
 
-最終更新: 2026-12-17 / `master` の最新コミットは `c2155a9`。段階 2 はブランチ `upgrade/mdx-bundler` で完了 (Vercel のプレビュー確認後に `master` へマージ予定)。
+最終更新: 2026-12-17 / `master` の最新コミットは `4291a4f` (段階 2 までマージ済み)。段階 3 (Next.js 16 / React 19) はブランチ `upgrade/next16` で完了 (Vercel のプレビュー確認後に `master` へマージ予定)。
 
 ## 現在の状態
 
@@ -13,36 +13,39 @@
 
 ## 未完了のタスク
 
-### 1. 脆弱性の対応 (本番依存 2 件が残っている: `next` と `postcss`)
+### 1. 脆弱性の対応 (段階 3 のマージ待ち)
 
-`npm audit --omit=dev` の現状 (`upgrade/mdx-bundler` ブランチ): critical 1、high 1。段階 1 (`sharp` 0.35 / `image-size` 2.x) と段階 2 (`mdx-bundler` 10 ほか) は完了済み。
+`npm audit --omit=dev` は、`upgrade/next16` ブランチで 0 件 (`master` では `next` と `postcss` の 2 件)。
 
-| 段階 | 内容                                                              | リスク | 状態                                                                                                                                                     |
-| ---- | ----------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2    | `mdx-bundler` 10 と、`esbuild`、`remark` / `rehype` 一式の更新    | 中     | `upgrade/mdx-bundler` で完了。更新前後で全 92 ページの本文 HTML・メタデータ・CSS が一致することを確認済み。Vercel のプレビュー確認とマージが残っている。 |
-| 3    | Next.js 16 + React 19 への移行 (`next` と `postcss` の指摘の解消) | 高     | 未着手                                                                                                                                                   |
+| 段階 | 内容                                         | 状態                                                                 |
+| ---- | -------------------------------------------- | -------------------------------------------------------------------- |
+| 1    | `sharp` 0.35、`image-size` 2.x               | 完了・マージ済み                                                     |
+| 2    | `mdx-bundler` 10 と `remark` / `rehype` 一式 | 完了・マージ済み                                                     |
+| 3    | Next.js 16.5.2 + React 19                    | `upgrade/next16` で完了。Vercel のプレビュー確認とマージが残っている |
 
-段階 2 の補足:
+段階 3 で行ったこと:
 
-- `package.json` の `overrides` に 4 件ある (`uuid`、`toml`、`katex`、`@tailwindcss/typography` の `postcss-selector-parser`)。`mdx-bundler` などが内部の古い版を使っているための差し替え。上流が更新したら不要になるので、四半期メンテナンスで見直す。
-- 独自プラグイン (`lib/remark-*.js`) が使う `mdast-util-to-string` と `js-yaml` を、`package.json` に明示的に追加した。
-- `lib/mdx.js` の `xdmOptions` を `mdxOptions` に変更し、`remark-footnotes` を外した (脚注は未使用で、`remark-gfm` 4 が対応)。
-- 記事で未使用の機能 (数式、脚注、引用、HTML タグ) の動作は未確認。
+- `next` 16.5.2、`react` / `react-dom` 19、`next-themes` 0.4.6、`@next/bundle-analyzer` 16 に更新。`preact` を削除 (React 19 では Preact への置き換えが安全でないため。クライアントのファイルが少し大きくなる)。
+- `package.json` の `dev` / `build` / `analyze` に `--webpack` を付けた (SVG の読み込みに `@svgr/webpack` を使うため。Next 16 の標準は Turbopack)。
+- `lint` は `next lint` (16 で削除) から `eslint` CLI に変更。`next.config.js` の `eslint` 設定も削除。
+- `components/Link.js` と `components/Tag.js` の内側の `<a>` を削除 (13 以降の書き方)。
+- `next/image`: `layout` / `objectFit` を Tailwind のクラスに置き換え、`width="192px"` のような文字列を数値に変更。ヘッダーのロゴは `priority` から `loading="eager"` に変更。
+- 更新前後で全 92 ページの文章・リンク・見出し・画像 URL・alt が一致することを確認済み (画像のタグの形だけが変わる)。
+- `AGENTS.md` は `next dev` が自動で作るファイル。Next.js 16 のドキュメント (`node_modules/next/dist/docs/`) を読むよう促す内容。
 
-段階 3 の要点:
+段階 3 の注意点・今後の候補:
 
-- 15 系では指摘が残る。解消するのは `next@16.5.2` 以降。
-- `next/image` の `layout` / `objectFit` は 13 以降で廃止。`components/PostThumbnail.js` などの修正が必要。
-- `components/Link.js` が `next/link` の内側に `<a>` を置く方式のため、修正が必要。
-- Node 20 以上、React 19 が必要。`next-themes`、ESLint 設定なども更新が必要になる見込み。
-- 現状は静的生成 + Vercel 配信。`middleware` なし、`rewrites` / `redirects` なし。指摘の多くは自前サーバー向けで、実害は低いと見ている (Vercel の画像最適化の扱いは未確認)。
+- ブラウザでの動作 (サムネイルの形、ダークモード、コードブロックの色付け) は Vercel のプレビューで要確認。
+- `npm start` (`next-remote-watch` を使う開発用コマンド) は Next 16 での動作を未確認。通常は `npm run dev` を使う。
+- ビルド時に Tailwind の `autoprefixer` の警告 (`color-adjust`) と `punycode` の非推奨警告が出る。動作には影響しない。
+- ESLint 7 と `eslint-config-next` 12 の組み合わせのまま。ESLint 9 とフラット設定への移行は後日の候補 (本番には影響しない)。
+- Turbopack への移行は、SVG の読み込み設定 (`turbopack.rules`) を書き換えれば可能。必要になったときに検討する。
+- 段階 2 の `overrides` (`uuid`、`toml`、`katex`、`@tailwindcss/typography` の `postcss-selector-parser`) は、上流が更新されたら見直す。
 
-進め方 (前回と同じ):
+進め方 (マージ時):
 
-1. `master` から `upgrade/next` のようなブランチを切る。
-2. 段階ごとに `npm run lint`、`npm run check:posts`、`npm run build` を確認し、コミットする。タグページの一覧 (`.next/server/pages/tags/*.html`) が更新前後で変わらないことも確認する。
-3. ブランチを push し、Vercel のプレビュー URL で記事内の画像、トップのサムネイル、ダークモードを目視確認する。
-4. 問題がなければ `master` にマージして push し、ブランチを削除する。
+1. `upgrade/next16` を push し、Vercel のプレビュー URL で記事の画像、トップのサムネイル、ヘッダーのロゴ、ダークモードを目視確認する。
+2. 問題がなければ `master` にマージして push し、ブランチを削除する。
 
 ### 2. `thumbnail: false` の指定 (手作業で対応中)
 
@@ -66,7 +69,7 @@
 - 記事検査スクリプト (`scripts/check-posts.js`) とフックの追加、`compose.js` の ISO 形式 (JST) 対応。
 - Node 22.x に固定 (Vercel の 18.x 廃止による失敗の対応)。
 - サイト説明・タイトル・ロゴの刷新、見出しの日本語補助表記、一覧の円形サムネイル (日付の下、クリックで記事へ)。
-- 依存の範囲内更新、`sharp` / `image-size` の更新、`mdx-bundler` 10 ほかの更新 (脆弱性 30 件 → 2 件)。
+- 依存の範囲内更新、`sharp` / `image-size` の更新、`mdx-bundler` 10 ほかの更新 (脆弱性 30 件 → 0 件。段階 3 のマージ後)。
 
 ## 注意点
 

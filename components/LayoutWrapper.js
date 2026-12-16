@@ -21,7 +21,7 @@ const LayoutWrapper = ({ children }) => {
                     alt=""
                     width={48}
                     height={44}
-                    priority
+                    loading="eager"
                   />
                 </div>
                 {typeof siteMetadata.headerTitle === 'string' ? (

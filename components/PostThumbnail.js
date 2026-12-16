@@ -11,9 +11,7 @@ const PostThumbnail = ({ src }) => {
         alt=""
         width={SIZE}
         height={SIZE}
-        layout="fixed"
-        objectFit="cover"
-        className="rounded-full"
+        className="h-16 w-16 rounded-full object-cover"
       />
     )
   }
@@ -22,7 +20,7 @@ const PostThumbnail = ({ src }) => {
       className="flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800"
       style={{ width: SIZE, height: SIZE }}
     >
-      <Image src="/static/images/logo-mark.png" alt="" width={36} height={33} layout="fixed" />
+      <Image src="/static/images/logo-mark.png" alt="" width={36} height={33} />
     </div>
   )
 }
