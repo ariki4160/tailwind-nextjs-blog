@@ -8,5 +8,6 @@ inclusion: always
 - `data/authors/` : 著者プロフィール。
 - `public/static/images/` : 画像。記事内では `/static/images/...` で参照する。
 - `pages/` `components/` `layouts/` `lib/` `css/` : サイト本体のコード。
+- `design/` : ロゴなどの元画像 (サイトには公開されない)。
 - `scripts/` : `compose.js` (記事雛形)、`generate-sitemap.js`。
 - `.kiro/steering/` : Kiro 向けの方針。

@@ -1,6 +1,6 @@
 import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
-import Logo from '@/data/logo.svg'
+import Image from './Image'
 import Link from './Link'
 import SectionContainer from './SectionContainer'
 import Footer from './Footer'
@@ -16,11 +16,24 @@ const LayoutWrapper = ({ children }) => {
             <Link href="/" aria-label={siteMetadata.headerTitle}>
               <div className="flex items-center justify-between">
                 <div className="mr-3">
-                  <Logo />
+                  <Image
+                    src="/static/images/logo-mark.png"
+                    alt=""
+                    width={48}
+                    height={44}
+                    priority
+                  />
                 </div>
                 {typeof siteMetadata.headerTitle === 'string' ? (
-                  <div className="hidden h-6 text-2xl font-semibold sm:block">
-                    {siteMetadata.headerTitle}
+                  <div className="hidden sm:block">
+                    <div className="text-2xl font-semibold leading-6">
+                      {siteMetadata.headerTitle}
+                    </div>
+                    {siteMetadata.headerSubtitle && (
+                      <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        {siteMetadata.headerSubtitle}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   siteMetadata.headerTitle

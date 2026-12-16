@@ -1,9 +1,10 @@
 const siteMetadata = {
-  title: 'Leisurely Program Blog',
+  title: 'Leisurely Dev Notes',
   author: 'Masayuki Ariki',
-  headerTitle: 'Leisurely Blog',
+  headerTitle: 'Leisurely Dev Notes',
+  headerSubtitle: 'のんびり開発メモ',
   description:
-    'I am recording my memorandum when studying deep learning and creating sites and databases in Next.js and Vercel, in a leisurely manner.',
+    'Next.js、Python、ディープラーニングなどの技術メモを、のんびり書き留めています。ときどき、岡山での野球や旅の記録も。',
   language: 'ja-JP',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.vivo-blog.site',

@@ -1,4 +1,4 @@
-# Leisurely Program Blog 運用メモ
+# Leisurely Dev Notes (補助表記: のんびり開発メモ) 運用メモ
 
 https://www.vivo-blog.site のソースリポジトリです。
 [timlrx/tailwind-nextjs-starter-blog](https://github.com/timlrx/tailwind-nextjs-starter-blog) (v1.5.6) をベースにしています。
@@ -10,6 +10,7 @@ https://www.vivo-blog.site のソースリポジトリです。
 - 外部サービス: GitHub、Google Analytics、giscus (コメント)、Mailchimp (ニュースレター)
 - 記事の置き場所: `data/blog/*.md` (`.mdx` も可)
 - 著者情報: `data/authors/default.md`
+- ロゴ: 元画像は `design/logo-source.png`。ヘッダー用は `public/static/images/logo-mark.png` (透過)、SEO 用は `public/static/images/logo.png`、アイコンは `public/static/favicons/`
 - サイト設定: `data/siteMetadata.js`
 
 ## 方針
