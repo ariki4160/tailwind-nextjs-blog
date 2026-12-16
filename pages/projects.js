@@ -1,3 +1,4 @@
+import PageSubtitle from '@/components/PageSubtitle'
 import siteMetadata from '@/data/siteMetadata'
 import projectsData from '@/data/projectsData'
 import Card from '@/components/Card'
@@ -12,6 +13,7 @@ export default function Projects() {
           <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
             Projects
           </h1>
+          <PageSubtitle>プロジェクト</PageSubtitle>
           <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
             Here is a systematic summary of my concerns.
           </p>

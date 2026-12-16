@@ -1,3 +1,4 @@
+import PageSubtitle from '@/components/PageSubtitle'
 import Link from '@/components/Link'
 import { PageSEO } from '@/components/SEO'
 import Tag from '@/components/Tag'
@@ -21,6 +22,7 @@ export default function Tags({ tags }) {
           <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:border-r-2 md:px-6 md:text-6xl md:leading-14">
             Tags
           </h1>
+          <PageSubtitle className="md:px-6">タグ一覧</PageSubtitle>
         </div>
         <div className="flex max-w-lg flex-wrap">
           {Object.keys(tags).length === 0 && 'No tags found.'}

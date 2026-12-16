@@ -50,6 +50,7 @@ export default function PostPage({ posts, initialDisplayPosts, pagination }) {
         initialDisplayPosts={initialDisplayPosts}
         pagination={pagination}
         title="All Posts"
+        subtitle="すべての記事"
       />
     </>
   )

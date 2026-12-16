@@ -59,6 +59,11 @@ authors: ['default']
   `npm run compose` も同じ形式 (JST) で出力します。
 - `tags` は小文字・ハイフン区切りに統一します (`next-js`、`deep-learning` など)。`next js` のような表記ゆれは作りません。
 - 画像は `public/static/images/` に置き、`/static/images/...` で参照します。
+- 一覧 (Latest / All Posts) には、記事ごとの円形サムネイル (64px) が出ます。画像は次の順に決まります。
+  1. front matter の `thumbnail: '/static/images/...'` (指定した画像)
+  2. 本文で最初に使っているサイト内の画像
+  3. どちらもなければ、サイトのロゴ
+- `thumbnail: false` を書くと、本文に画像があっても写真を出さず、ロゴを表示します。人物 (特に子供) の写真が最初にある記事で使ってください。
 
 ### 公開前チェック
 
