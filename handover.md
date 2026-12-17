@@ -1,64 +1,44 @@
 # 引き継ぎメモ
 
-最終更新: 2026-12-17 / `master` の最新コミットは `4291a4f` (段階 2 までマージ済み)。段階 3 (Next.js 16 / React 19) はブランチ `upgrade/next16` で完了 (Vercel のプレビュー確認後に `master` へマージ予定)。
+最終更新: 2026-12-17 / `master` の最新コミットは `f4af5c0`。依存更新 (段階 1〜3)、GA の CSP 修正、日付のタイムゾーン固定は、すべて `master` にマージ済みで本番に反映されている。
 
 ## 現在の状態
 
 - サイト: Leisurely Dev Notes (補助表記: のんびり開発メモ) https://www.vivo-blog.site
 - ホスティング: Vercel。本番ブランチは `master`。`master` への push で自動デプロイされる (ビルドは約 35〜40 秒)。
+- 技術構成: Next.js 16.5.2 (webpack) / React 19 / Tailwind CSS 3 / mdx-bundler 10。
 - Node.js: 22.x (`package.json` の `engines` で指定。Vercel の設定も 22.x)。
+- 本番依存の脆弱性: 0 件 (`npm audit --omit=dev`)。
+- Google Analytics: プロパティ `G-K78H0W3P60`。本番で計測できることをリアルタイムで確認済み。計測が始まったのは 2026-12-17 から (それ以前は CSP でブロックされていて、データがない)。
+- giscus (コメント欄): 本番で正常に表示される。設定値は Vercel の環境変数 `NEXT_PUBLIC_GISCUS_*` から読み込まれる。
 - 運用手順は `README.md`、Kiro 向けの方針は `.kiro/steering/` を参照。
 - 記事検査: `npm run check:posts` (編集後に自動実行するフックは `.kiro/hooks/check-posts-on-write.json`)。
 - コミット・push は依頼されたときだけ行う。push は `git push -q`。
+- 依存更新などの大きな変更は、ブランチを切って Vercel のプレビュー URL で確認してから `master` にマージする。
 
 ## 未完了のタスク
 
-### 1. 脆弱性の対応 (段階 3 のマージ待ち)
-
-`npm audit --omit=dev` は、`upgrade/next16` ブランチで 0 件 (`master` では `next` と `postcss` の 2 件)。
-
-| 段階 | 内容                                         | 状態                                                                 |
-| ---- | -------------------------------------------- | -------------------------------------------------------------------- |
-| 1    | `sharp` 0.35、`image-size` 2.x               | 完了・マージ済み                                                     |
-| 2    | `mdx-bundler` 10 と `remark` / `rehype` 一式 | 完了・マージ済み                                                     |
-| 3    | Next.js 16.5.2 + React 19                    | `upgrade/next16` で完了。Vercel のプレビュー確認とマージが残っている |
-
-段階 3 で行ったこと:
-
-- `next` 16.5.2、`react` / `react-dom` 19、`next-themes` 0.4.6、`@next/bundle-analyzer` 16 に更新。`preact` を削除 (React 19 では Preact への置き換えが安全でないため。クライアントのファイルが少し大きくなる)。
-- `package.json` の `dev` / `build` / `analyze` に `--webpack` を付けた (SVG の読み込みに `@svgr/webpack` を使うため。Next 16 の標準は Turbopack)。
-- `lint` は `next lint` (16 で削除) から `eslint` CLI に変更。`next.config.js` の `eslint` 設定も削除。
-- `components/Link.js` と `components/Tag.js` の内側の `<a>` を削除 (13 以降の書き方)。
-- `next/image`: `layout` / `objectFit` を Tailwind のクラスに置き換え、`width="192px"` のような文字列を数値に変更。ヘッダーのロゴは `priority` から `loading="eager"` に変更。
-- 更新前後で全 92 ページの文章・リンク・見出し・画像 URL・alt が一致することを確認済み (画像のタグの形だけが変わる)。
-- `AGENTS.md` は `next dev` が自動で作るファイル。Next.js 16 のドキュメント (`node_modules/next/dist/docs/`) を読むよう促す内容。
-
-段階 3 の注意点・今後の候補:
-
-- ブラウザでの動作 (サムネイルの形、ダークモード、コードブロックの色付け) は Vercel のプレビューで要確認。
-- `npm start` (`next-remote-watch` を使う開発用コマンド) は Next 16 での動作を未確認。通常は `npm run dev` を使う。
-- ビルド時に Tailwind の `autoprefixer` の警告 (`color-adjust`) と `punycode` の非推奨警告が出る。動作には影響しない。
-- ESLint 7 と `eslint-config-next` 12 の組み合わせのまま。ESLint 9 とフラット設定への移行は後日の候補 (本番には影響しない)。
-- Turbopack への移行は、SVG の読み込み設定 (`turbopack.rules`) を書き換えれば可能。必要になったときに検討する。
-- 段階 2 の `overrides` (`uuid`、`toml`、`katex`、`@tailwindcss/typography` の `postcss-selector-parser`) は、上流が更新されたら見直す。
-
-進め方 (マージ時):
-
-1. `upgrade/next16` を push し、Vercel のプレビュー URL で記事の画像、トップのサムネイル、ヘッダーのロゴ、ダークモードを目視確認する。
-2. 問題がなければ `master` にマージして push し、ブランチを削除する。
-
-### 2. `thumbnail: false` の指定 (手作業で対応中)
+### 1. `thumbnail: false` の指定 (手作業で対応中)
 
 一覧のサムネイルは、front matter の `thumbnail`、なければ本文の最初の画像が使われる (どちらもなければロゴ)。人物写真が最初にある記事は、`thumbnail: false` で写真を出さずロゴにできる。
 
 人物写真の可能性がある記事 (内容は未確認):
 `athletics-okayama`、`chugoku-kibi-baseball-win`、`okayama-child-softball`、`okayama-child-softball-main`、`okayama-city-kibi-baseball-win`、`okayama-kibi-baseball`、`okayama-kibi-baseball-win`、`primary-school-sports-day`、`school-excursion-fishing-experience`、`toyota-museum-nagoya-castle`
 
-### 3. 小さな残件
+### 2. 小さな残件
 
 - Projects ページのカードタイトル `Previous Blog and Site` (`data/projectsData.js`) が英語のまま。
 - `data/projectsData.js` に、削除済みのサンプル記事を指すコメントアウトが残っている (表示には影響しない)。
 - `safari-pinned-tab.svg` は自動で形を取り出したもの。Safari でのピン留め表示は未確認。
+- Vercel のプレビューでは giscus のコメント欄が「not installed」エラーになる。環境変数 `NEXT_PUBLIC_GISCUS_*` (4 件) の対象環境に Preview が入っていないためと推測 (未確認)。プレビューでコメント欄まで確認したいときは、Vercel の Settings → Environment Variables で対象に Preview を追加する。本番には影響しない。
+
+### 3. 今後の候補 (急ぎではない)
+
+- ESLint 7 と `eslint-config-next` 12 の組み合わせのまま。ESLint 9 とフラット設定への移行は後日の候補 (本番には影響しない)。
+- Turbopack への移行は、SVG の読み込み設定 (`turbopack.rules`) を書き換えれば可能。現在は `--webpack` で動かしている。
+- `npm start` (`next-remote-watch` を使う開発用コマンド) は Next 16 での動作を未確認。通常は `npm run dev` を使う。
+- `package.json` の `overrides` (`uuid`、`toml`、`katex`、`@tailwindcss/typography` の `postcss-selector-parser`) は、上流が更新されたら見直す。
+- ビルド時に Tailwind の `autoprefixer` の警告 (`color-adjust`) と `punycode` の非推奨警告が出る。動作には影響しない。
 - 四半期メンテナンスの手順は `.kiro/steering/maintenance.md` を参照。Google Analytics の数字は Kiro から見られないため、閲覧数上位の記事を教えてもらって題材を提案する。
 
 ## 今回のセッションで行ったこと (要約)
@@ -69,10 +49,21 @@
 - 記事検査スクリプト (`scripts/check-posts.js`) とフックの追加、`compose.js` の ISO 形式 (JST) 対応。
 - Node 22.x に固定 (Vercel の 18.x 廃止による失敗の対応)。
 - サイト説明・タイトル・ロゴの刷新、見出しの日本語補助表記、一覧の円形サムネイル (日付の下、クリックで記事へ)。
-- 依存の範囲内更新、`sharp` / `image-size` の更新、`mdx-bundler` 10 ほかの更新 (脆弱性 30 件 → 0 件。段階 3 のマージ後)。
+- 依存更新を 3 段階で実施し、脆弱性を 30 件から 0 件にした。
+  - 段階 1: `sharp` 0.35、`image-size` 2.x。
+  - 段階 2: `mdx-bundler` 10 と `remark` / `rehype` 一式。`overrides` で `uuid` などの古い版を差し替え。
+  - 段階 3: Next.js 16 と React 19。`preact` を削除し、`--webpack` を付け、`next lint` を `eslint` に変更。`next/link` と `next/image` の書き方を新しい形に変更。
+  - 各段階で、更新前後の全 92 ページの文章・リンク・見出し・画像 URL が一致することを確認した。
+- CSP の `script-src` に `https://www.googletagmanager.com` を追加し、Google Analytics の計測を有効にした。
+- 日付のタイムゾーンを `Asia/Tokyo` に固定した (`data/siteMetadata.js` の `timeZone`)。
 
 ## 注意点
 
 - 子供・第三者の顔写真や実名は、掲載前に了解を得る。ルールは `.kiro/steering/blog-posts.md` と README に記載。
 - 記事のファイル名 (URL) は変えない。
-- Vercel の管理画面の表示で、ビルド時間が実際より長く見えることがあった (実際は約 39 秒)。ログに `Deployment completed` が出ていれば完了している。
+- 日付は実行環境のタイムゾーンに依存させない。`toLocaleDateString` などを使うときは `timeZone: siteMetadata.timeZone` を指定する。Vercel のビルドは UTC で動くため、指定しないとサーバーとブラウザで日付がずれ、React のハイドレーションエラー (#418) になる (今回、日本時間の早朝の記事 7 本で発生し、修正済み)。
+- フッターの年 (`new Date().getFullYear()`) は、年をまたぐと表示が食い違うため `suppressHydrationWarning` を付けている。
+- Vercel のプレビューでは、コンソールに `vercel.live/.../feedback.js` が CSP でブロックされるエラーが出る。プレビュー専用のツールバーのスクリプトで、本番には出ない。対応は不要。
+- Vercel の管理画面の表示で、デプロイ時間が実際より長く見えることがあった (実際は約 39 秒)。ログに `Deployment completed` が出ていれば完了している。
+- `AGENTS.md` は `next dev` が自動で作るファイル。Next.js 16 のドキュメント (`node_modules/next/dist/docs/`) を読むよう促す内容で、コミットに含めてある。
+- 大きな更新の確認方法: 更新前のビルド結果 (`.next/server/pages/*.html`) を保存し、更新後のビルドと、文章・リンク・見出し・画像 URL を比べる。タイムゾーンが関係しそうな変更は、`TZ=UTC` と `TZ=Asia/Tokyo` の 2 通りでビルドして、HTML が一致することを確かめる。
