@@ -1,6 +1,6 @@
 # 引き継ぎメモ
 
-最終更新: 2026-12-17 / `master` の最新コミットは `f4af5c0`。依存更新 (段階 1〜3)、GA の CSP 修正、日付のタイムゾーン固定は、すべて `master` にマージ済みで本番に反映されている。
+最終更新: 2026-12-17 / 本番 (`origin/master`) の最新コミットは `7d85c20` (ニュースレター削除)。依存更新 (段階 1〜3)、GA の CSP 修正、日付のタイムゾーン固定、一覧のロールオーバー演出、ニュースレター削除は、すべて本番に反映済み。この `handover.md` の更新コミットだけが、ローカルの `master` にあり未 push (ソースの変更があるときに、まとめて push する)。
 
 ## 現在の状態
 
@@ -11,6 +11,7 @@
 - 本番依存の脆弱性: 0 件 (`npm audit --omit=dev`)。
 - Google Analytics: プロパティ `G-K78H0W3P60`。本番で計測できることをリアルタイムで確認済み。計測が始まったのは 2026-12-17 から (それ以前は CSP でブロックされていて、データがない)。
 - giscus (コメント欄): 本番で正常に表示される。設定値は Vercel の環境変数 `NEXT_PUBLIC_GISCUS_*` から読み込まれる。
+- ニュースレター: 廃止した。トップページのフォーム、`pages/api/` のニュースレター用 API (6 ファイル)、`@mailchimp/mailchimp_marketing`、`siteMetadata.newsletter` を削除済み。Mailchimp のアカウントが見つからず (ログインできず、本番の API も `Forbidden` を返していた)、発行の予定もなかったため。Vercel の環境変数 `MAILCHIMP_*` も削除済み。`pages/api/` がなくなったので、サーバー側の関数 (serverless function) は使っていない。
 - 運用手順は `README.md`、Kiro 向けの方針は `.kiro/steering/` を参照。
 - 記事検査: `npm run check:posts` (編集後に自動実行するフックは `.kiro/hooks/check-posts-on-write.json`)。
 - コミット・push は依頼されたときだけ行う。push は `git push -q`。
@@ -56,6 +57,9 @@
   - 各段階で、更新前後の全 92 ページの文章・リンク・見出し・画像 URL が一致することを確認した。
 - CSP の `script-src` に `https://www.googletagmanager.com` を追加し、Google Analytics の計測を有効にした。
 - 日付のタイムゾーンを `Asia/Tokyo` に固定した (`data/siteMetadata.js` の `timeZone`)。
+- 一覧 (トップ・`/blog`) のロールオーバー演出を追加した。サムネイルは 1.1 倍に拡大し、タイトルは文字色がアクセントカラーに変わる。タイトルとサムネイルは `:has()` で連動する (`group/row`、`post-title`、`post-thumb`)。動きを減らす設定にも対応している。
+- 記事詳細ページの日付とタイトルを左揃えにした (`layouts/PostLayout.js`、`layouts/PostSimple.js`)。
+- ニュースレターを廃止した (上の「現在の状態」を参照)。再開したくなったときは、Git の履歴 (`6f963ab` の時点) に以前の実装が残っている。
 
 ## 注意点
 
@@ -66,4 +70,5 @@
 - Vercel のプレビューでは、コンソールに `vercel.live/.../feedback.js` が CSP でブロックされるエラーが出る。プレビュー専用のツールバーのスクリプトで、本番には出ない。対応は不要。
 - Vercel の管理画面の表示で、デプロイ時間が実際より長く見えることがあった (実際は約 39 秒)。ログに `Deployment completed` が出ていれば完了している。
 - `AGENTS.md` は `next dev` が自動で作るファイル。Next.js 16 のドキュメント (`node_modules/next/dist/docs/`) を読むよう促す内容で、コミットに含めてある。
+- 開発サーバーを止めるときは Ctrl+C を使う。Ctrl+Z だと一時停止になるだけで、ポート 3000 が占有されたまま応答しなくなる (今回、実際に起きた)。同じディレクトリで `next dev` を二重に起動することはできない。
 - 大きな更新の確認方法: 更新前のビルド結果 (`.next/server/pages/*.html`) を保存し、更新後のビルドと、文章・リンク・見出し・画像 URL を比べる。タイムゾーンが関係しそうな変更は、`TZ=UTC` と `TZ=Asia/Tokyo` の 2 通りでビルドして、HTML が一致することを確かめる。
