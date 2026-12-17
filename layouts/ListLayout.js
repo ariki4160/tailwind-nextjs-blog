@@ -62,7 +62,7 @@ export default function ListLayout({
             const { slug, date, title, summary, tags, thumbnail } = frontMatter
             return (
               <li key={slug} className="py-4">
-                <article className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+                <article className="group/row space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
                   <div className="flex flex-col items-start gap-3">
                     <dl>
                       <dt className="sr-only">Published on</dt>
@@ -74,7 +74,7 @@ export default function ListLayout({
                       href={`/blog/${slug}`}
                       aria-label={`Read "${title}"`}
                       tabIndex={-1}
-                      className="block rounded-full"
+                      className="post-thumb block rounded-full transition-transform duration-200 ease-out hover:scale-110 group-has-[.post-title:hover]/row:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:group-has-[.post-title:hover]/row:scale-100"
                     >
                       <PostThumbnail src={thumbnail} />
                     </Link>
@@ -82,7 +82,10 @@ export default function ListLayout({
                   <div className="space-y-3 xl:col-span-3">
                     <div>
                       <h3 className="text-2xl font-bold leading-8 tracking-tight">
-                        <Link href={`/blog/${slug}`} className="text-gray-900 dark:text-gray-100">
+                        <Link
+                          href={`/blog/${slug}`}
+                          className="post-title text-gray-900 transition-colors duration-200 hover:text-primary-600 group-has-[.post-thumb:hover]/row:text-primary-600 motion-reduce:transition-none dark:text-gray-100 dark:hover:text-primary-400 dark:group-has-[.post-thumb:hover]/row:text-primary-400"
+                        >
                           {title}
                         </Link>
                       </h3>
