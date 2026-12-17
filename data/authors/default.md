@@ -2,14 +2,13 @@
 name: Masayuki Ariki
 avatar: /static/images/avatar.png
 occupation: Director of Digital Contents
-company: Tomono Printing
 email: ariki1068@gmail.com
 twitter: https://twitter.com/ariki4160
 linkedin: https://www.linkedin.com/in/ariki-masayuki-673842118/
 github: https://github.com/ariki4160
 ---
 
-印刷会社で Web 制作部署のワークフローを管理しています。Python/Zope/Django、JavaScript/React/Gatsby.js/Next.js、Go/Hugo、FileMaker 　などが好きです。
+Python/Zope/Django、JavaScript/React/Gatsby.js/Next.js、Go/Hugo、FileMaker 　などが好きです。
 
 8 年ほど前に流行った分身写真のような合成画像。息子 2 人に協力してもらって作成しました。
 
