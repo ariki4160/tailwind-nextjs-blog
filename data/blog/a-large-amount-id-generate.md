@@ -12,9 +12,7 @@ title: '大量の重複しないIDを生成する方法'
 
 大量の重複しない ID を生成する必要があり、python で uuid モジュールを使って作成しました。
 
-random_id_generate.py
-
-```python
+```python:random_id_generate.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -58,9 +56,7 @@ b7281fe7-8606-4a06-8236-51dfa73f8366
 
 uuid モジュールを使うと、生成される ID が長いので、短い ID を制作するために、shortuuid モジュールを使ってみました。
 
-random_id_generate_short.py
-
-```python
+```python:random_id_generate_short.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -86,9 +82,7 @@ Tu7dUuYx4gpZmHvGcBa44T
 
 ## 数字だけの重複しない ID を生成するバージョンも作ってみました。
 
-random_id_generate_int_only.py
-
-```python
+```python:random_id_generate_int_only.py
 #!/usr/bin/env python
 #-*- coding:utf8 -*-
 import random

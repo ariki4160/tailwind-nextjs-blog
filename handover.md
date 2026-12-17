@@ -35,6 +35,8 @@
 
 ### 3. 今後の候補 (急ぎではない)
 
+- テンプレートの未使用機能と Next.js 16 での対応状況は、`docs/template-features.md` に記録した。採用の優先度 (案) も載せている (コードブロックのタイトル・行番号は実装済み、`images` による共有画像、目次、RSS の整理、`npm start` の 1 行修正)。
+
 - ESLint 7 と `eslint-config-next` 12 の組み合わせのまま。ESLint 9 とフラット設定への移行は後日の候補 (本番には影響しない)。
 - Turbopack への移行は、SVG の読み込み設定 (`turbopack.rules`) を書き換えれば可能。現在は `--webpack` で動かしている。
 - `npm start` (`next-remote-watch` を使う開発用コマンド) は Next 16 での動作を未確認。通常は `npm run dev` を使う。

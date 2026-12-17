@@ -14,9 +14,7 @@ Selenium と Beautifulsoup を使って、下記の操作を自動化します�
 - 検索結果画面をキャプチャーします。
 - 検索結果の URL のリストだけをテキストで保存します。
 
-selenium-bs4.py
-
-```python
+```python:selenium-bs4.py showLineNumbers
 from selenium import webdriver
 from selenium.webdriver.common.keys import Keys
 from bs4 import BeautifulSoup
