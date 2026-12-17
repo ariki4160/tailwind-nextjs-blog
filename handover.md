@@ -1,6 +1,6 @@
 # 引き継ぎメモ
 
-最終更新: 2026-12-17 / 本番 (`origin/master`) の最新コミットは `7d85c20` (ニュースレター削除)。依存更新 (段階 1〜3)、GA の CSP 修正、日付のタイムゾーン固定、一覧のロールオーバー演出、ニュースレター削除は、すべて本番に反映済み。この `handover.md` の更新コミットだけが、ローカルの `master` にあり未 push (ソースの変更があるときに、まとめて push する)。
+最終更新: 2026-12-17 / ソースの変更を含む最新のコミットは `b5d1ae5` で、本番に反映済み。この `handover.md` だけの更新は、ソースの変更があるときにまとめて push する。依存更新 (段階 1〜3)、GA の CSP 修正、日付のタイムゾーン固定、一覧のロールオーバー演出、ニュースレター削除、About ページの修正、コードブロックのタイトル・行番号の対応は、すべて本番に反映済み。
 
 ## 現在の状態
 
@@ -12,6 +12,7 @@
 - Google Analytics: プロパティ `G-K78H0W3P60`。本番で計測できることをリアルタイムで確認済み。計測が始まったのは 2026-12-17 から (それ以前は CSP でブロックされていて、データがない)。
 - giscus (コメント欄): 本番で正常に表示される。設定値は Vercel の環境変数 `NEXT_PUBLIC_GISCUS_*` から読み込まれる。
 - ニュースレター: 廃止した。トップページのフォーム、`pages/api/` のニュースレター用 API (6 ファイル)、`@mailchimp/mailchimp_marketing`、`siteMetadata.newsletter` を削除済み。Mailchimp のアカウントが見つからず (ログインできず、本番の API も `Forbidden` を返していた)、発行の予定もなかったため。Vercel の環境変数 `MAILCHIMP_*` も削除済み。`pages/api/` がなくなったので、サーバー側の関数 (serverless function) は使っていない。
+- コードブロック: タイトル (` ```js:hello.js `)、行番号 (`showLineNumbers`)、行の強調 (`{2,4-5}`)、差分 (` ```diff-js `) を使える。書き方は `README.md` の「コードブロックの書き方」を参照。適用済みの記事は `selenium-beautifulsoup` (タイトルと行番号) と `a-large-amount-id-generate` (タイトル) の 2 本。ほかの記事は、端末のログ (コマンドと出力) が中心で行番号の効果が薄いため、適用していない。
 - 運用手順は `README.md`、Kiro 向けの方針は `.kiro/steering/` を参照。
 - 記事検査: `npm run check:posts` (編集後に自動実行するフックは `.kiro/hooks/check-posts-on-write.json`)。
 - コミット・push は依頼されたときだけ行う。push は `git push -q`。
@@ -28,6 +29,8 @@
 
 ### 2. 小さな残件
 
+- About ページの肩書き `Director of Digital Contents` (`data/authors/default.md`) は残している。会社名と、勤務先に触れた本文の 1 文は削除済み。勤務先を完全に伏せたい場合は、肩書きも見直す。リポジトリは公開なので、Git の履歴には削除前の内容が残っている (履歴の書き換えは大がかりで元に戻せないため、行っていない)。
+
 - Projects ページのカードタイトル `Previous Blog and Site` (`data/projectsData.js`) が英語のまま。
 - `data/projectsData.js` に、削除済みのサンプル記事を指すコメントアウトが残っている (表示には影響しない)。
 - `safari-pinned-tab.svg` は自動で形を取り出したもの。Safari でのピン留め表示は未確認。
@@ -35,7 +38,7 @@
 
 ### 3. 今後の候補 (急ぎではない)
 
-- テンプレートの未使用機能と Next.js 16 での対応状況は、`docs/template-features.md` に記録した。採用の優先度 (案) も載せている (コードブロックのタイトル・行番号は実装済み、`images` による共有画像、目次、RSS の整理、`npm start` の 1 行修正)。
+- テンプレートの未使用機能と Next.js 16 での対応状況は、`docs/template-features.md` に記録した。残りの採用候補は、`images` による記事ごとの共有画像 (6 本の `socialImage` はテンプレートが読まない項目で、効いていない)、長い記事向けの目次 (`<TOCInline />`)、RSS の整理 (画面にリンクがない、記事ページの自動検出リンクが 404 のアドレスを指している)、`npm start` の 1 行修正 (`next({ dev: true, webpack: true, ... })`)。
 
 - ESLint 7 と `eslint-config-next` 12 の組み合わせのまま。ESLint 9 とフラット設定への移行は後日の候補 (本番には影響しない)。
 - Turbopack への移行は、SVG の読み込み設定 (`turbopack.rules`) を書き換えれば可能。現在は `--webpack` で動かしている。
@@ -62,6 +65,8 @@
 - 一覧 (トップ・`/blog`) のロールオーバー演出を追加した。サムネイルは 1.1 倍に拡大し、タイトルは文字色がアクセントカラーに変わる。タイトルとサムネイルは `:has()` で連動する (`group/row`、`post-title`、`post-thumb`)。動きを減らす設定にも対応している。
 - 記事詳細ページの日付とタイトルを左揃えにした (`layouts/PostLayout.js`、`layouts/PostSimple.js`)。
 - ニュースレターを廃止した (上の「現在の状態」を参照)。再開したくなったときは、Git の履歴 (`6f963ab` の時点) に以前の実装が残っている。
+- About ページのプロフィールから、会社名と勤務先に触れた本文の 1 文を削除し、本文の表記 (「2012 年くらい」「2016 年くらい」ほか) を修正した。
+- テンプレートの未使用機能を調べ、`docs/template-features.md` に記録した。コードブロックのタイトルと行番号の書き方を README と `.kiro/steering/blog-posts.md` に追記し、記事 2 本に適用した。
 
 ## 注意点
 
