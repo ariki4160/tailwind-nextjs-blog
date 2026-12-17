@@ -7,7 +7,7 @@ https://www.vivo-blog.site のソースリポジトリです。
 - 技術構成: Next.js 12 / React 17 / Tailwind CSS 3 / mdx-bundler
 - Node.js: 22.x (`package.json` の `engines` で指定。Vercel の Node.js 設定より優先されます。Vercel が対応するバージョンは 22.x / 24.x / 26.x)
 - ホスティング: Vercel (公開サイトの応答ヘッダー `server: Vercel` で確認済み。本番ブランチは `master`)
-- 外部サービス: GitHub、Google Analytics、giscus (コメント)、Mailchimp (ニュースレター)
+- 外部サービス: GitHub、Google Analytics、giscus (コメント)
 - 記事の置き場所: `data/blog/*.md` (`.mdx` も可)
 - 著者情報: `data/authors/default.md`
 - ロゴ: 元画像は `design/logo-source.png`。ヘッダー用は `public/static/images/logo-mark.png` (透過)、SEO 用は `public/static/images/logo.png`、アイコンは `public/static/favicons/`
@@ -31,7 +31,6 @@ npm run check:posts   # 記事の front matter 検査 (date 形式・タグ・�
 
 コメント機能 (giscus) の環境変数は `.env.local` に置きます (Git に含めません)。
 `NEXT_PUBLIC_GISCUS_REPO` `NEXT_PUBLIC_GISCUS_REPOSITORY_ID` `NEXT_PUBLIC_GISCUS_CATEGORY` `NEXT_PUBLIC_GISCUS_CATEGORY_ID`
-ニュースレターを使う場合は `MAILCHIMP_API_KEY` `MAILCHIMP_API_SERVER` `MAILCHIMP_AUDIENCE_ID` も必要です。
 
 ## 記事の書き方と公開フロー
 
