@@ -103,7 +103,7 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, toc
             <div className="divide-y divide-gray-200 dark:divide-gray-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
               <div className="prose max-w-none pb-8 pt-10 dark:prose-dark">
                 {showToc && (
-                  <div className="mb-8 rounded-md border border-gray-200 px-4 py-2 dark:border-gray-700">
+                  <div className="mb-8">
                     <TOCInline toc={toc} asDisclosure fromHeading={2} toHeading={3} />
                   </div>
                 )}

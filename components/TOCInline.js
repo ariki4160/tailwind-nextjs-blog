@@ -42,7 +42,7 @@ const TOCInline = ({
   const tocList = (
     <ul>
       {filteredToc.map((heading) => (
-        <li key={heading.url} className={`${heading.depth >= indentDepth && 'ml-6'}`}>
+        <li key={heading.url} className={heading.depth >= indentDepth ? 'ml-6' : undefined}>
           <a href={heading.url}>{heading.value}</a>
         </li>
       ))}
