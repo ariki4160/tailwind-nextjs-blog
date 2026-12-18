@@ -16,6 +16,7 @@
  *  fromHeading?: number,
  *  toHeading?: number,
  *  asDisclosure?: boolean,
+ *  title?: string,
  *  exclude?: string|string[]
  * }} props
  *
@@ -26,6 +27,7 @@ const TOCInline = ({
   fromHeading = 1,
   toHeading = 6,
   asDisclosure = false,
+  title = '目次',
   exclude = '',
 }) => {
   const re = Array.isArray(exclude)
@@ -40,7 +42,7 @@ const TOCInline = ({
   const tocList = (
     <ul>
       {filteredToc.map((heading) => (
-        <li key={heading.value} className={`${heading.depth >= indentDepth && 'ml-6'}`}>
+        <li key={heading.url} className={`${heading.depth >= indentDepth && 'ml-6'}`}>
           <a href={heading.url}>{heading.value}</a>
         </li>
       ))}
@@ -51,7 +53,7 @@ const TOCInline = ({
     <>
       {asDisclosure ? (
         <details open>
-          <summary className="ml-6 pb-2 pt-2 text-xl font-bold">Table of Contents</summary>
+          <summary className="ml-6 pb-2 pt-2 text-xl font-bold">{title}</summary>
           <div className="ml-6">{tocList}</div>
         </details>
       ) : (

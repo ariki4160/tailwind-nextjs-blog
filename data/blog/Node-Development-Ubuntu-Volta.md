@@ -11,7 +11,7 @@ tags:
   - 'ubuntu'
   - 'volta'
 summary: 'Windows11のWSL2、Ubuntu 22.04.1 LTSでのNodeの環境構築。JavaScript ツール マネージャには、Voltaを利用をして、Next.jsのImage Gallery Starterをセットアップする前までの記録'
-socialImage: '/media/node-development-ubuntu-volta_01.png'
+images: ['/static/images/post/node-development-ubuntu-volta_01.png']
 ---
 
 Windows11 の WSL2、Ubuntu 22.04.1 LTS での Node の環境構築の記録です。

@@ -10,7 +10,7 @@ tags:
   - 'hugo'
   - 'web-development'
 summary: 'しばらく更新していなかったブログを再開します。以前は、Hugoを使って運用していましたが、Gatsby.jsとGitHub Pagesの構成での運用に変更しました。これまでのブログの運営方法の中で、冗長と思われるフローを改善して、記事作成に注力できる環境を構築しました。'
-socialImage: '/media/blog-restart-from-hugo-to-gatsby.jpg'
+images: ['/static/images/post/blog-restart-from-hugo-to-gatsby.jpg']
 ---
 
 しばらく更新していなかったブログを再開します。以前は、Hugo を使って運用していましたが、Gatsby.js と GitHub Pages の構成での運用に変更しました。これまでのブログの運用方法の中で、冗長と思われるフローを改善して、記事作成に注力できる環境を構築しました。

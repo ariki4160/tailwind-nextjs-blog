@@ -11,7 +11,6 @@ tags:
   - 'framer-motion'
   - 'youtube'
 summary: 'Cristian MihaiさんのNext.jsのポートフォリオサイトの構築のYouTubeを拝見して、模写をしてみる　その1　環境構築編'
-socialImage: '/media/node-development-ubuntu-volta_01.png'
 ---
 
 ## Cristian Mihai さんの YouTube

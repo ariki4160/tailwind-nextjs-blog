@@ -10,7 +10,7 @@ tags:
   - 'facerig'
   - 'youtube'
 summary: 'Zoomのミーティングに参加する際、FaceRigというソフトを使うと、ウェブカメラで自分の姿を表示することなく、代わりのアバターの姿で参加することができます。FaceRigに用意されている全キャラクターの動画です。'
-socialImage: '/media/facerig_avatar.jpg'
+images: ['/static/images/post/facerig_avatar.jpg']
 ---
 
 Zoom でミーティングをしたり、ウェビナーに参加したりすることがコロナ禍の影響で多くなってきました。先日は仕事として、ウェビナー開催のサポート業務も行わせていただきました。

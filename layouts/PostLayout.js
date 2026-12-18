@@ -6,6 +6,7 @@ import Image from '@/components/Image'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import Comments from '@/components/comments'
+import TOCInline from '@/components/TOCInline'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 
 const editUrl = (fileName) => `${siteMetadata.siteRepo}/blob/master/data/blog/${fileName}`
@@ -22,8 +23,16 @@ const postDateTemplate = {
   timeZone: siteMetadata.timeZone,
 }
 
-export default function PostLayout({ frontMatter, authorDetails, next, prev, children }) {
+// 見出し (h2・h3) がこの数以上ある記事には、自動で目次を表示する。
+// front matter の `toc: true` で強制表示、`toc: false` で非表示にできる。
+const TOC_MIN_HEADINGS = 4
+
+export default function PostLayout({ frontMatter, authorDetails, next, prev, toc, children }) {
   const { slug, fileName, date, title, images, tags } = frontMatter
+  const tocHeadings = (toc || []).filter((h) => h.depth >= 2 && h.depth <= 3)
+  const showToc =
+    frontMatter.toc === true ||
+    (frontMatter.toc !== false && tocHeadings.length >= TOC_MIN_HEADINGS)
 
   return (
     <SectionContainer>
@@ -92,7 +101,14 @@ export default function PostLayout({ frontMatter, authorDetails, next, prev, chi
               </dd>
             </dl>
             <div className="divide-y divide-gray-200 dark:divide-gray-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
-              <div className="prose max-w-none pb-8 pt-10 dark:prose-dark">{children}</div>
+              <div className="prose max-w-none pb-8 pt-10 dark:prose-dark">
+                {showToc && (
+                  <div className="mb-8 rounded-md border border-gray-200 px-4 py-2 dark:border-gray-700">
+                    <TOCInline toc={toc} asDisclosure fromHeading={2} toHeading={3} />
+                  </div>
+                )}
+                {children}
+              </div>
               {/* <div className="pt-6 pb-6 text-sm text-gray-700 dark:text-gray-300">
                 <Link href={discussUrl(slug)} rel="nofollow">
                   {'Discuss on Twitter'}

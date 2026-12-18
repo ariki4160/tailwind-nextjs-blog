@@ -9,7 +9,7 @@ tags:
   - 'amazon'
   - 'alexa'
 summary: 'Amazon のスマートスピーカーに新しい機種が追加されました。車内に置いて利用する Echo Auto。 走行中の車内でもある程度の騒音なら、問題なく音声を認識してくれます。'
-socialImage: '/media/echo_auto_03.jpg'
+images: ['/static/images/post/echo_auto_03.jpg']
 ---
 
 Amazon のスマートスピーカーに新しい機種が追加されました。車内に置いて利用する Echo Auto。 走行中の車内でもある程度の騒音なら、問題なく音声を認識してくれます。

@@ -35,6 +35,30 @@ for (const file of walk(blogDir)) {
   if (data.draft !== undefined && typeof data.draft !== 'boolean') {
     add('draft は true / false にしてください')
   }
+  // テンプレートが読まない項目 (指定しても効かない)
+  if (data.socialImage !== undefined) {
+    add(
+      "socialImage はテンプレートが読まない項目です。共有画像は images: ['/static/...'] で指定してください"
+    )
+  }
+  // 画像の指定: サイト内のパスは public/ に存在すること
+  const imageList = [].concat(data.images || [])
+  for (const img of imageList) {
+    if (typeof img !== 'string') add('images は文字列の配列にしてください')
+    else if (img.startsWith('/') && !fs.existsSync(path.join(root, 'public', img))) {
+      add(`images の画像が見つかりません: ${img}`)
+    }
+  }
+  if (data.thumbnail !== undefined && data.thumbnail !== false) {
+    const t = data.thumbnail
+    if (typeof t !== 'string' || !t.startsWith('/'))
+      add("thumbnail は '/static/...' の文字列か false にしてください")
+    else if (!fs.existsSync(path.join(root, 'public', t)))
+      add(`thumbnail の画像が見つかりません: ${t}`)
+  }
+  if (data.toc !== undefined && typeof data.toc !== 'boolean') {
+    add('toc は true / false にしてください')
+  }
   if (Array.isArray(data.tags)) {
     for (const tag of data.tags) {
       if (typeof tag !== 'string' || !TAG.test(tag)) {
