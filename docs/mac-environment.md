@@ -4,15 +4,15 @@
 
 ## 環境の前提
 
-| 項目                                          | 内容                                                                   |
-| --------------------------------------------- | ---------------------------------------------------------------------- |
-| リポジトリの場所                              | `/Volumes/dev-ssd/xcode/tailwind-nextjs-blog` (外付け SSD)             |
-| シェル                                        | zsh                                                                    |
-| Node.js                                       | 22.x。nvm で管理する (`.nvmrc` に `22`)                                |
-| リモート                                      | `origin` = `https://github.com/ariki4160/tailwind-nextjs-blog` (https) |
-| GitHub の認証                                 | `gh` で `ariki4160` にログイン済み                                     |
-| コミットの作者 (このリポジトリのローカル設定) | `ariki4160 <ariki1068@gmail.com>`                                      |
-| `pull.ff`                                     | `only` (早送りできないときは pull が失敗する)                          |
+| 項目                                          | 内容                                                                       |
+| --------------------------------------------- | -------------------------------------------------------------------------- |
+| リポジトリの場所                              | `/Volumes/dev-ssd/xcode/tailwind-nextjs-blog` (外付け SSD)                 |
+| シェル                                        | zsh                                                                        |
+| Node.js                                       | 22.x。nvm で管理する (`.nvmrc` に `22`)                                    |
+| リモート                                      | `origin` = `https://github.com/ariki4160/tailwind-nextjs-blog` (https)     |
+| GitHub の認証                                 | `gh` で `ariki4160` にログイン済み                                         |
+| コミットの作者 (このリポジトリのローカル設定) | `ariki4160 <577649+ariki4160@users.noreply.github.com>` (noreply アドレス) |
+| `pull.ff`                                     | `only` (早送りできないときは pull が失敗する)                              |
 
 過去のコミットの作者は、会社アカウントの `ariki-tomonoe <ariki@tomono.co.jp>`。履歴は書き換えない。
 
@@ -88,7 +88,8 @@ git push -q
 - Mac の `gh` は `ariki4160` でログインしている。リポジトリの持ち主も `ariki4160` なので、そのまま push できる。
 - 会社アカウント `ariki-tomono` で push するときは、そのアカウントがこのリポジトリの Collaborator であることが必要。`gh auth login` で追加し、`gh auth switch` で切り替える。
 - 状態の確認: `gh auth status`
-- Mac のグローバル設定は `Masayuki Ariki <ariki1068@gmail.com>`。このリポジトリではローカル設定 (`ariki4160`) が優先される。確認は次のとおり。
+- Mac のグローバル設定は `Masayuki Ariki <ariki1068@gmail.com>`。このリポジトリではローカル設定 (`ariki4160` と noreply アドレス) が優先される。
+- GitHub の「Keep my email addresses private」と「Block command line pushes that expose my email」が有効なため、`ariki1068@gmail.com` を作者にしたコミットは push できない (`GH007` エラー)。このリポジトリでは noreply アドレスを使う。確認は次のとおり。
 
   ```sh
   git config --local --get-regexp '^(user|pull)\.'
@@ -115,13 +116,14 @@ git push -q
 
 ## トラブルシューティング
 
-| 症状                                      | 対処                                                                                                                                                                |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `node -v` が 22 でない                    | `nvm use` を実行する。新しいターミナルでは毎回必要。                                                                                                                |
-| `nvm: command not found`                  | `source ~/.nvm/nvm.sh` を実行する。シェルの設定ファイル (`~/.zshrc`) に nvm の読み込みがあるか確認する。                                                            |
-| `npm run dev` が起動しない (ポート使用中) | 上の「開発サーバーの停止」の手順でポート 3000 を解除する。                                                                                                          |
-| `git pull --ff-only` が失敗する           | ローカルとリモートの履歴が分岐している。「作業の終了」の分岐時の対応を行う。                                                                                        |
-| `git push` が認証エラーになる             | `gh auth status` でログイン中のアカウントを確認する。必要なら `gh auth switch` で切り替える。                                                                       |
-| 外付け SSD が見つからない                 | SSD を接続し直し、`ls /Volumes/dev-ssd` で確認する。                                                                                                                |
-| 依存関係のエラー                          | `nvm use` で Node 22 になっていることを確認してから、`npm install` を再実行する。                                                                                   |
-| `npm audit` に脆弱性が出る                | 開発用の ESLint 7 などが原因のことが多い。本番依存は `npm audit --omit=dev` で確認する (0 件が目安)。`npm audit fix --force` は破壊的な更新を含むので、実行しない。 |
+| 症状                                                                                | 対処                                                                                                                                                                                                                                        |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node -v` が 22 でない                                                              | `nvm use` を実行する。新しいターミナルでは毎回必要。                                                                                                                                                                                        |
+| `nvm: command not found`                                                            | `source ~/.nvm/nvm.sh` を実行する。シェルの設定ファイル (`~/.zshrc`) に nvm の読み込みがあるか確認する。                                                                                                                                    |
+| `npm run dev` が起動しない (ポート使用中)                                           | 上の「開発サーバーの停止」の手順でポート 3000 を解除する。                                                                                                                                                                                  |
+| `git pull --ff-only` が失敗する                                                     | ローカルとリモートの履歴が分岐している。「作業の終了」の分岐時の対応を行う。                                                                                                                                                                |
+| `git push` が `GH007: Your push would publish a private email address` で拒否される | コミットの作者が非公開のメールアドレスになっている。`git config user.email "577649+ariki4160@users.noreply.github.com"` を設定し、未 push のコミットなら `git commit --amend --reset-author --no-edit` で作者を直してから、再度 push する。 |
+| `git push` が認証エラーになる                                                       | `gh auth status` でログイン中のアカウントを確認する。必要なら `gh auth switch` で切り替える。                                                                                                                                               |
+| 外付け SSD が見つからない                                                           | SSD を接続し直し、`ls /Volumes/dev-ssd` で確認する。                                                                                                                                                                                        |
+| 依存関係のエラー                                                                    | `nvm use` で Node 22 になっていることを確認してから、`npm install` を再実行する。                                                                                                                                                           |
+| `npm audit` に脆弱性が出る                                                          | 開発用の ESLint 7 などが原因のことが多い。本番依存は `npm audit --omit=dev` で確認する (0 件が目安)。`npm audit fix --force` は破壊的な更新を含むので、実行しない。                                                                         |
