@@ -1,6 +1,6 @@
 # 引き継ぎメモ
 
-最終更新: 2026-12-17 / ソースの変更を含む最新のコミットは `b94a662` で、本番に反映済み (`origin/master` と同期済み)。この `handover.md` だけの更新は、ソースの変更があるときにまとめて push する。依存更新 (段階 1〜3)、GA の CSP 修正、日付のタイムゾーン固定、一覧のロールオーバー演出、ニュースレター削除、About ページの修正、コードブロックのタイトル・行番号の対応、共有画像・目次・RSS アイコン・`npm start` の修正、フッターのアイコンの修正は、すべて本番に反映済み。作業用のブランチは残っていない。
+最終更新: 2026-12-21 / ソースの変更を含む最新のコミットは `74714f9` (Projects の説明文) で、本番に反映済み。その後の `docs/`・`.nvmrc`・`.kiro/steering/` の追加 (2 つの環境の操作マニュアル) は、文書と設定のみ。この `handover.md` だけの更新は、ソースの変更があるときにまとめて push する。依存更新 (段階 1〜3)、GA の CSP 修正、日付のタイムゾーン固定、一覧のロールオーバー演出、ニュースレター削除、About ページの修正、コードブロックのタイトル・行番号の対応、共有画像・目次・RSS アイコン・`npm start` の修正、フッターのアイコンの修正は、すべて本番に反映済み。作業用のブランチは残っていない。
 
 ## 現在の状態
 
@@ -14,6 +14,13 @@
 - ニュースレター: 廃止した。トップページのフォーム、`pages/api/` のニュースレター用 API (6 ファイル)、`@mailchimp/mailchimp_marketing`、`siteMetadata.newsletter` を削除済み。Mailchimp のアカウントが見つからず (ログインできず、本番の API も `Forbidden` を返していた)、発行の予定もなかったため。Vercel の環境変数 `MAILCHIMP_*` も削除済み。`pages/api/` がなくなったので、サーバー側の関数 (serverless function) は使っていない。
 - コードブロック: タイトル (` ```js:hello.js `)、行番号 (`showLineNumbers`)、行の強調 (`{2,4-5}`)、差分 (` ```diff-js `) を使える。書き方は `README.md` の「コードブロックの書き方」を参照。適用済みの記事は `selenium-beautifulsoup` (タイトルと行番号) と `a-large-amount-id-generate` (タイトル) の 2 本。ほかの記事は、端末のログ (コマンドと出力) が中心で行番号の効果が薄いため、適用していない。
 - 共有画像 (`images`)、目次 (見出し 4 つ以上で自動表示。`toc: false` で非表示)、フッターの RSS アイコン、`npm start` の `webpack: true` を追加した (本番に反映済み)。`npm run check:posts` は、`socialImage` (効かない項目) と、存在しない画像の指定を検出する。
+- **2 つの環境で編集する**:
+  - 会社 (WSL2、GitHub アカウント `ariki-tomono`): `docs/company-environment.md`
+  - 自宅の Mac (GitHub アカウント `ariki4160`): `docs/mac-environment.md` (Mac 側で管理)
+  - どちらも、作業の前に `git pull --ff-only`、終わったらその日のうちに push する。Kiro 向けの方針は、`.kiro/steering/company-environment.md` と `.kiro/steering/mac-environment.md` (どちらも常に読み込まれる)。
+  - リポジトリは公開されていて、リポジトリの持ち主は `ariki4160`。`ariki-tomono` は Collaborator (書き込み可、管理者権限なし)。設定の変更などは `ariki4160` で行う。
+  - コミットの作者は、どちらも noreply アドレスにする。会社の環境では、このクローンのローカル設定で `ariki-tomono <128684460+ariki-tomono@users.noreply.github.com>` を適用済み (2026-12-21)。別のクローンや PC では、同じ設定が必要。
+  - `.nvmrc` で Node 22 を指定している (どちらの環境も `nvm use`)。
 - 運用手順は `README.md`、Kiro 向けの方針は `.kiro/steering/` を参照。
 - 記事検査: `npm run check:posts` (編集後に自動実行するフックは `.kiro/hooks/check-posts-on-write.json`)。
 - コミット・push は依頼されたときだけ行う。push は `git push -q`。
@@ -70,8 +77,13 @@
 - About ページのプロフィールから、会社名と勤務先に触れた本文の 1 文を削除し、本文の表記 (「2012 年くらい」「2016 年くらい」ほか) を修正した。
 - テンプレートの未使用機能を調べ、`docs/template-features.md` に記録した。コードブロックのタイトルと行番号の書き方を README と `.kiro/steering/blog-posts.md` に追記し、記事 2 本に適用した。
 - 採用候補を実装した: `socialImage` を `images` に直して共有画像を有効にし (5 本)、目次の自動表示、フッターの RSS アイコン、`npm start` の修正、`check:posts` の検査項目の追加。初回の調査メモにあった「記事ページの RSS リンクが 404 を指す」という記述は誤りで、`docs/template-features.md` で訂正した。
+- `previous-blog-site` の記事と、Projects のカードの説明文から、部活動関連のサイトの記載を削除した。
+- 自宅の Mac (`ariki4160`) と会社 (`ariki-tomono`) の 2 つの環境で編集することになり、それぞれの操作マニュアルを `docs/` に追加した。会社の環境のコミットの作者を、noreply アドレスにした。
 
 ## 注意点
+
+- 2 つの環境で、`handover.md` と `package-lock.json` が競合しやすい。`handover.md` は pull してから更新する。`package-lock.json` は手で競合を解消せず、`package.json` をマージしてから `npm install` で作り直す。
+- コミットの作者のメールアドレスは、公開される。会社のメールアドレス (`ariki@tomono.co.jp`) は使わない。以前の履歴の 25 コミットには、このアドレスが残っているが、公開リポジトリのため、履歴は書き換えない。
 
 - Tailwind のクラス名は、文字列を組み立てず (`h-${size}` など)、`h-6 w-6` のように書き切る。Tailwind はソースに書かれた文字列からだけ CSS を作る。以前、ヘッダーのタイトルから `h-6` を消したところ、フッターのアイコン (`h-${size}` で組み立てていた) の `h-6 w-6` の CSS が作られなくなり、本番のアイコンが崩れた (`components/social-icons/index.js` で、クラス名を書き切る形に直した)。クラス名を削除・変更するときは、ほかの場所で偶然使われていないかも確認する。確認には、生成された CSS と、ページで使われているクラス名を突き合わせる方法がある。
 
