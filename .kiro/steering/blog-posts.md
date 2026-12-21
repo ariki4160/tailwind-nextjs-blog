@@ -10,6 +10,7 @@ fileMatchPattern: 'data/blog/**/*.{md,mdx}'
 - 必須: `title` `date` `tags` `summary` `draft`。
 - `date` は `'YYYY-MM-DDTHH:MM:SS+09:00'` 形式の引用符つき文字列 (JST)。
 - 新規記事は `draft: true` で作り、公開時に `draft: false` と `date` を更新する。
+- **`draft: true` は内容を隠さない**。画面には「Under Construction」と出るが、本文はページのデータにそのまま入っていて、ブランチを push すれば公開される。機微な情報 (会社の情報、個人のメールアドレス、認証情報など) は、下書きでもコミットしない。
 - `tags` は小文字・ハイフン区切り (`next-js`、`deep-learning`)。既存タグを優先して再利用し、表記ゆれを作らない。
 - `summary` は一覧と OGP に出る 1〜2 文の要約。
 
