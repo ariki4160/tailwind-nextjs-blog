@@ -26,8 +26,10 @@ module.exports = {
       },
       fontFamily: {
         sans: ['InterVariable', ...defaultTheme.fontFamily.sans],
-        // 記事タイトル用。英数字も日本語フォントの字形で描き、英語と日本語の太さをそろえる
+        // 見出し用。Web フォントの Noto Sans JP を先頭にして、英数字も日本語フォントの字形で描き、
+        // 英語と日本語の太さをそろえる(読み込めないときは、OS の日本語フォントを使う)
         title: [
+          '"Noto Sans JP Variable"',
           '"Hiragino Sans"',
           '"Hiragino Kaku Gothic ProN"',
           '"Yu Gothic UI"',
