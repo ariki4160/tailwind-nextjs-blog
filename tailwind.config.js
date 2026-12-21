@@ -55,18 +55,24 @@ module.exports = {
               code: { color: theme('colors.primary.400') },
             },
             h1: {
+              fontFamily: theme('fontFamily.title').join(', '),
               fontWeight: '700',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.900'),
             },
             h2: {
+              fontFamily: theme('fontFamily.title').join(', '),
               fontWeight: '700',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.900'),
             },
             h3: {
+              fontFamily: theme('fontFamily.title').join(', '),
               fontWeight: '600',
               color: theme('colors.gray.900'),
+            },
+            h4: {
+              fontFamily: theme('fontFamily.title').join(', '),
             },
             'h4,h5,h6': {
               color: theme('colors.gray.900'),

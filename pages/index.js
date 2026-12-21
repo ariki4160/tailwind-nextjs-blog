@@ -56,7 +56,7 @@ export default function Home({ posts }) {
                     <div className="space-y-5 xl:col-span-3">
                       <div className="space-y-6">
                         <div>
-                          <h2 className="text-2xl font-bold leading-8 tracking-tight">
+                          <h2 className="font-title text-2xl font-bold leading-8 tracking-tight">
                             <Link
                               href={`/blog/${slug}`}
                               className="post-title text-gray-900 transition-colors duration-200 hover:text-primary-600 group-has-[.post-thumb:hover]/row:text-primary-600 motion-reduce:transition-none dark:text-gray-100 dark:hover:text-primary-400 dark:group-has-[.post-thumb:hover]/row:text-primary-400"
