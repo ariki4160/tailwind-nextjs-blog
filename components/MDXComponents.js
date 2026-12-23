@@ -4,11 +4,13 @@ import { getMDXComponent } from 'mdx-bundler/client'
 import Image from './Image'
 import CustomLink from './Link'
 import TOCInline from './TOCInline'
+import ImageGrid from './ImageGrid'
 import Pre from './Pre'
 
 export const MDXComponents = {
   Image,
   TOCInline,
+  ImageGrid,
   a: CustomLink,
   pre: Pre,
   wrapper: ({ components, layout, ...rest }) => {

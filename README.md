@@ -94,6 +94,21 @@ console.log(a + b)
 - 行番号は、必要なブロックにだけ付けます。1 行のコマンドなどには付けません。
 - 言語名がないブロック (` ```text `) でも、行番号と行の強調は使えます。
 
+### 画像を横に並べる (`ImageGrid`)
+
+- 画像を 2 列に並べたいときは、`<ImageGrid>` で囲み、前後と画像の間に空行を入れる。狭い画面では 1 列になる。
+- `.md` の記事に Tailwind のクラスを書いても、CSS は作られない (Tailwind が見るのは `.mdx` だけ)。レイアウトは、クラスを書き切ったコンポーネントで行う。
+
+```md
+<ImageGrid>
+
+![説明 1](/static/images/post/xxx/a.webp)
+
+![説明 2](/static/images/post/xxx/b.webp)
+
+</ImageGrid>
+```
+
 ### 公開前チェック
 
 - [ ] `title` `date` `tags` `summary` が入っている

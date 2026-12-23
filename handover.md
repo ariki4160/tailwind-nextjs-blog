@@ -153,3 +153,5 @@
 - `AGENTS.md` は `next dev` が自動で作るファイル。Next.js 16 のドキュメント (`node_modules/next/dist/docs/`) を読むよう促す内容で、コミットに含めてある。
 - 開発サーバーを止めるときは Ctrl+C を使う。Ctrl+Z だと一時停止になるだけで、ポート 3000 が占有されたまま応答しなくなる (今回、実際に起きた)。同じディレクトリで `next dev` を二重に起動することはできない。
 - 大きな更新の確認方法: 更新前のビルド結果 (`.next/server/pages/*.html`) を保存し、更新後のビルドと、文章・リンク・見出し・画像 URL を比べる。タイムゾーンが関係しそうな変更は、`TZ=UTC` と `TZ=Asia/Tokyo` の 2 通りでビルドして、HTML が一致することを確かめる。
+- 記事の画像を横に並べるには `components/ImageGrid.js` を使う (`MDXComponents` に登録済み。使い方は README)。`.md` に Tailwind のクラスを書いても、CSS は作られない (スキャン対象は `data/**/*.mdx` のみ)。
+- 記事 `okayama-offices-map` (岡山県庁舎マップ) は Evernote から作成。機微な箇所は黒塗りした WebP を使い、元画像はリポジトリに入れていない。
