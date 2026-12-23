@@ -6,7 +6,7 @@
 
 | 項目                                          | 内容                                                                       |
 | --------------------------------------------- | -------------------------------------------------------------------------- |
-| リポジトリの場所                              | `/Volumes/dev-ssd/xcode/tailwind-nextjs-blog` (外付け SSD)                 |
+| リポジトリの場所                              | `/Volumes/dev-ssd/projects/tailwind-nextjs-blog` (外付け SSD)              |
 | シェル                                        | zsh                                                                        |
 | Node.js                                       | 22.x。nvm で管理する (`.nvmrc` に `22`)                                    |
 | リモート                                      | `origin` = `https://github.com/ariki4160/tailwind-nextjs-blog` (https)     |
@@ -22,7 +22,7 @@
 2. リポジトリに移動し、Node のバージョンを合わせる。
 
    ```sh
-   cd /Volumes/dev-ssd/xcode/tailwind-nextjs-blog
+   cd /Volumes/dev-ssd/projects/tailwind-nextjs-blog
    nvm use          # .nvmrc に従って Node 22 に切り替わる
    node -v          # v22.x であることを確認
    ```
