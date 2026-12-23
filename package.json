@@ -49,7 +49,7 @@
     "unist-util-visit": "^4.0.0"
   },
   "devDependencies": {
-    "@svgr/webpack": "^6.1.2",
+    "@svgr/webpack": "^8.1.0",
     "cross-env": "^7.0.3",
     "dedent": "^0.7.0",
     "eslint": "^7.29.0",
@@ -85,6 +85,10 @@
     "katex": "^0.19.1",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "6.1.6"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
     }
   }
 }
