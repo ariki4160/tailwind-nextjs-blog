@@ -1,5 +1,5 @@
 ---
-title: 'MarkItDown活用ガイド'
+title: 'MarkItDown活用のすすめ｜AIトークン消費を抑えるために'
 date: '2026-12-24T09:11:57+09:00'
 tags: ['markitdown', 'ai', 'python']
 draft: false
