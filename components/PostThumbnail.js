@@ -6,13 +6,9 @@ const SIZE = 64
 const PostThumbnail = ({ src }) => {
   if (src) {
     return (
-      <Image
-        src={src}
-        alt=""
-        width={SIZE}
-        height={SIZE}
-        className="h-16 w-16 rounded-full object-cover"
-      />
+      <div className="relative h-16 w-16 overflow-hidden rounded-full">
+        <Image src={src} alt="" fill sizes="128px" className="object-cover" />
+      </div>
     )
   }
   return (
